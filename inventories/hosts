@@ -1,0 +1,19 @@
+
+[local]
+# localhost
+
+[servers]
+# for Orb
+# ubuntu@orb
+
+# for AWS
+# aws00[1:9]
+
+# for your aliyun servers
+xxxx001
+xxxx002
+# xxxx003
+
+[masters]
+[slaves]
+[ha]

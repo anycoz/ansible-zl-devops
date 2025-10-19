@@ -1,0 +1,20 @@
+---
+dependencies: []
+    # - anycoz.systemd
+    # - anycoz.java
+
+galaxy_info:
+  author: anycoz
+  description: Ansible module for installing and running fatjars as systemd services
+  license: Apache
+  min_ansible_version: "2.0"
+  platforms:
+    - name: Ubuntu
+      versions: [all]
+    - name: Debian
+      versions: [all]
+    - name: Rocky
+      versions: [all]
+  galaxy_tags:
+    - java
+    - spring boot

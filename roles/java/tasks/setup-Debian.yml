@@ -1,0 +1,30 @@
+---
+# See: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=863199 and
+# https://github.com/geerlingguy/ansible-role-java/issues/64
+- name: Ensure 'man' directory exists.
+  file:  # noqa 208
+    path: /usr/share/man/man1
+    state: directory
+    mode: 0755
+  when:
+    - ansible_distribution == 'Ubuntu'
+    - ansible_distribution_major_version | int >= 18
+
+- name: Ensure Java is installed.
+  apt:
+    name: "{{ java_packages }}"
+    state: present
+  when:
+    - not force_jdk_version
+
+- name: "Ensure Java is installed (using {{ force_jdk_version }})"
+  apt:
+    name: "openjdk-{{ force_jdk_version }}-jdk"
+    state: present
+  when:
+    - force_jdk_version | length > 0
+
+- name: "show jdk version"
+  shell: "java -version 2>&1"
+  register: java_version_output
+- debug: msg="{{ java_version_output.stdout }}, after install openjdk-{{ force_jdk_version }}-jdk"

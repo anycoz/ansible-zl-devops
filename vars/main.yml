@@ -1,0 +1,47 @@
+---
+# proxy_url: http://192.168.56.1:7890
+proxy_url: ""
+
+proxy_env:
+  http_proxy: "{{ proxy_url }}"
+  https_proxy: "{{ proxy_url }}"
+
+##################################################
+cool:
+  s: 1
+  ss: 2
+
+
+##################################################
+vip:
+  domain:
+    suffix: local
+
+  virtual_ip:
+    ip: 192.168.56.39
+    auth_pass: random#vip%pass
+
+  nodes_lan_cidr: 192.168.56.0/24 # 根据你的 vagrant host network 网段做修改，即 virtualbox host network 网段
+
+  nodes:
+    masters:
+      ha001:
+        ip: 192.168.56.41
+        role: master # used by keepalived.conf
+        router_id: 51
+        priority: 77
+      ha002:
+        ip: 192.168.56.42
+        role: backup # used by keepalived.conf
+        router_id: 51
+        priority: 93
+      ha003:
+        ip: 192.168.56.43
+        role: backup # used by keepalived.conf
+        router_id: 51
+        priority: 93
+
+  #
+
+  apiserver_main_port: 8080 # check_server.sh -> http://localhost:#apiserver_main_port/
+  frontend_port: 80 # haproxy config

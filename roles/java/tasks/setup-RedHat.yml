@@ -1,0 +1,19 @@
+---
+- name: Ensure Java is installed.
+  package:
+    name: "{{ java_packages }}"
+    state: present
+  when:
+    - not force_jdk_version
+
+- name: "Ensure Java is installed (using {{ force_jdk_version }})"
+  apt:
+    name: "java-{{ force_jdk_version }}-openjdk"
+    state: present
+  when:
+    - force_jdk_version | length > 0
+
+- name: "show jdk version"
+  shell: "java -version 2>&1"
+  register: java_version_output
+- debug: msg="{{ java_version_output.stdout }}, after install java-{{ force_jdk_version }}-openjdk"

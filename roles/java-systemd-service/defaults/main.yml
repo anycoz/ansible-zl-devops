@@ -1,0 +1,8 @@
+---
+install_dir: /opt
+filename: "{{item.jar_file | basename }}"
+install_path: "{{install_dir}}/{{filename}}"
+validate_certs: "{{item.validate.certs | default(yes) }}"
+service: "{{filename | regex_search('^\\w+') }}"
+jar_port: "{{item.jar_port | default(8080) }}"
+jvm_opts: "{{item.jvm_opts | default('-Duser.timezone=Asia/Shanghai -Xms4g -Xmx8g -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m -XX:+HeapDumpOnOutOfMemoryError -XX:+UseZGC') }}"

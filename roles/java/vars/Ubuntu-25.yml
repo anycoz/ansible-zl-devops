@@ -1,0 +1,11 @@
+---
+# JDK version options include:
+#   - java
+#   - openjdk-17-jdk
+__java_packages:
+  - openjdk-8-jdk
+  - openjdk-11-jdk
+  - openjdk-17-jdk
+  - openjdk-21-jdk
+  - openjdk-24-jdk
+  - openjdk-25-jdk

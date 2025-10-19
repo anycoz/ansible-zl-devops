@@ -1,0 +1,14 @@
+galaxy_info:
+  author: anycoz
+  description: Module for creating systemd services
+  license: Apache
+  min_ansible_version: "2.0"
+  platforms:
+    - name: Ubuntu
+      versions: [all]
+    - name: Debian
+      versions: [all]
+    - name: Rocky
+      versions: [all]
+  galaxy_tags:
+    - systemd

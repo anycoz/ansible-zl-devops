@@ -1,0 +1,53 @@
+- set_fact: heap=
+
+# you can't pass a dictionary directly to include_role using vars: args,
+# so we need to use a "handovere variable" see https://github.com/ansible/ansible/issues/19084
+- set_fact: {"{{ handover_item.key }}": "{{ handover_item.value }}"}
+  with_dict: "{{ handover }}"
+  loop_control:
+    loop_var: handover_item
+  when: handover is defined
+
+- set_fact: heap="{{  '%0d' | format(ansible_memtotal_mb / 2 / 1024) }}g"
+  when: heap is not defined or heap == ''
+
+- assert:
+    that: item.jar_file is defined or item.jar_url is defined
+
+- debug:
+    msg: "{{service}}.service: {{install_path}}\nheap: {{ heap }}"
+
+- get_url:
+    dest: "{{install_path}}"
+    url: "{{item.jar_url}}"
+    validate_certs: "{{validate_certs}}"
+  when: item.jar_url is defined
+
+- set_fact: item.jar_file="./files/{{item.jar_file}}"
+  when: item.jar_file is not regex('^/.*')
+
+- name: upload jar file
+  ansible.builtin.copy:
+    src: "{{item.jar_file}}"                   # Path to the file on the Ansible control machine
+    dest: "/opt/{{item.jar_file | basename}}"  # Destination path on the remote host
+    # owner: root                           # (Optional) Set file owner on remote host
+    # group: root                           # (Optional) Set file group on remote host
+    # mode: '0644'                          # (Optional) Set file permissions on remote host
+    backup: yes                           # (Optional) Create a backup of the original file if it exists
+  when: item.jar_file is defined
+
+# -Dname=$AppName  -Duser.timezone=Asia/Shanghai -Xms4g -Xmx8g -XX:MetaspaceSize=256m -XX:MaxMetaspaceSize=512m -XX:+HeapDumpOnOutOfMemoryError -XX:+UseZGC
+- debug: msg="/usr/bin/java -Xms{{heap}} -Xmx{{heap}} {{JVM_OPTS | default(item.jvm_opts)  | default('')}} -Dname={{item.app_name | default(service) }} -jar {{install_path}} --server.port={{jar_port}} {{item.args}}" verbosity=1
+
+- systemd_service:
+    Name: "{{service}}"
+    ExecStart: /usr/bin/java -Xms{{heap}} -Xmx{{heap}} {{JVM_OPTS | default(item.jvm_opts)  | default('')}} -Dname={{item.app_name | default(service) }} -jar {{install_path}} --server.port={{jar_port}} {{item.args}}
+
+- systemd:
+    name: "{{service}}"
+    state: stopped
+
+- systemd:
+    name: "{{service}}"
+    state: started
+    enabled: true

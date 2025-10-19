@@ -1,0 +1,82 @@
+---
+# #
+# # print all facts:
+# #   ansible -i inventory/hosts.yaml -m debug -a "var=hostvars[inventory_hostname]" all
+# #
+# - debug: var=ansible_all_ipv4_addresses
+# - debug: var=ansible_default_ipv4.address
+
+- debug: var=item
+
+
+
+
+
+
+
+# # - name: Upload file to remote host
+# #   hosts: your_remote_hosts
+# #   tasks:
+
+# - name: Create /etc/zl-devops if it doesn't exist
+#   ansible.builtin.file:
+#     path: /etc/zl-devops
+#     state: directory
+#     # owner: your_user
+#     # group: your_group
+#     mode: '0755'
+
+# - name: Copy configuration file
+#   ansible.builtin.copy:
+#     src: ./files/config/aliyun.toml    # Path to the file on the Ansible control machine
+#     dest: /etc/zl-devops/aliyun.toml   # Destination path on the remote host
+#     owner: root                        # (Optional) Set file owner on remote host
+#     group: root                        # (Optional) Set file group on remote host
+#     mode: '0644'                       # (Optional) Set file permissions on remote host
+#     backup: yes                        # (Optional) Create a backup of the original file if it exists
+
+
+
+
+# - name: "Create /var/lib/zl-devops if it doesn't exist"
+#   ansible.builtin.file:
+#     path: /var/lib/zl-devops
+#     state: directory
+#     # owner: your_user
+#     # group: your_group
+#     mode: '0755'
+
+# - name: "Copy jar files"
+#   ansible.builtin.copy:
+#     src: ./files/jars/
+#     dest: /var/lib/zl-devops
+#     owner: root
+#     group: root
+#     mode: '0644'
+#     backup: true
+
+# # - name: "make service and restart it"
+# #   tags: install,systemd
+# #   vars:
+# #     service:
+# #       name: abc
+# #       version: v1.1
+# #       file: /var/lib/zl-devops/abc.jar
+  
+# #   blocks:
+
+# #     - name: "Make sure the systemd service file is correct"
+# #       template:
+# #         src: "{{ MYSERVICE }}.service.j2"
+# #         dest: "/etc/systemd/system/{{ MYSERVICE }}.service"
+# #         mode: 0755
+# #       tags: install,systemd
+
+# #     - name: "Make sure the service is started and enabled via systemd"
+# #       systemd:
+# #         name: "{{ MYSERVICE }}"
+# #         state: started
+# #         enabled: yes
+# #         daemon_reload: yes
+# #       tags: install,systemd
+

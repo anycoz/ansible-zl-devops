@@ -1,0 +1,31 @@
+---
+# ansible_become: yes
+# ansible_become_method: enable
+
+default:
+  service:
+    healthy:
+      url: /health
+      request: HEAD
+      expect: 200
+
+services:
+  # dir: ./files
+  list:
+    - jar_file: /Volumes/VolHack/work/ask/ops/zhuli-deploy-job/winstone-0.9.10.jar
+      # jar_url: https://search.maven.org/remotecontent?filepath=net/sourceforge/winstone/winstone/0.9.10/winstone-0.9.10.jar
+      # jvm_opts:
+      app_name: winstone
+      service_name: winstone
+      jar_port: 7221
+      args: --webroot /tmp
+      validate_certs: no
+      host: ubuntu@orb
+    - jar_file: winstone-0.9.10.jar
+      # jvm_opts:
+      app_name: xopstone
+      service_name: xopstone
+      jar_port: 7221
+      args: --webroot /tmp
+      validate_certs: no
+      host: someworkstation

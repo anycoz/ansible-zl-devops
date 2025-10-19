@@ -1,0 +1,12 @@
+---
+- name: install nginx
+  apt: pkg=nginx state=present
+- template: src=index.nginx-debian.html.j2 dest=/var/www/html/index.nginx-debian.html mode=0644
+- template: src=default.j2 dest=/etc/nginx/sites-available/default mode=0644
+- name: enable and restart nginx
+  ansible.builtin.systemd:
+    name: "{{ item }}.service"
+    state: restarted
+    enabled: true
+  with_items:
+    - nginx

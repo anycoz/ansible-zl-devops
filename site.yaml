@@ -1,0 +1,56 @@
+---
+- hosts: '{{ target_hosts | default("all") }}'
+  become: true
+  become_method: sudo
+  vars_files:
+    - vars/data.yml
+    - vars/common.yml
+    - vars/main.yml
+  environment: "{{ proxy_env }}"
+  roles:
+    # - role: nginx
+    - name: install jdk
+      role: java
+      vars:
+        validate_certs: no
+    # add dependancy to systemd role
+    - role: systemd
+
+    # # 
+    # - name: install jar systemd service 
+    #   role: java-systemd-service
+    #   vars:
+    #     # jar_url: https://search.maven.org/remotecontent?filepath=net/sourceforge/winstone/winstone/0.9.10/winstone-0.9.10.jar
+    #     # To upload jar file in ./files/ to remote server via ssh+sftp
+    #     # jar_file: winstone-0.9.10.jar
+    #     jar_file: /Volumes/VolHack/work/ask/ops/zhuli-deploy-job/winstone-0.9.10.jar
+    #     # To specify server.port if your jar support it
+    #     jar_port: 7321
+    #     # jvm_opts:
+    #     # app_name: winstone
+    #     args: --webroot /tmp
+    #     validate_certs: no
+    
+    # - role: zl-devops
+
+
+  tasks:
+    # - debug: var=ansible_os_family
+    # - debug: var=ansible_distribution
+    # - debug: var=ansible_distribution_version
+    - debug: msg="{{services.list[0].jar_file}}"
+    - debug: msg="appname {{services.list[0].app_name | default(services.list[0].jar_file) }}"
+    
+    # - name: Select items based on a condition
+    #   debug:
+    #     msg: "Selected item: {{ item }}"
+    #   loop: "{{ my_list | select('match', 'b.*') | list }}" # Selects items starting with 'b'
+    #   vars:
+    #     my_list: ["apple", "banana", "blueberry", "cherry"]
+
+    - name: loop services
+      include_role: name=java-systemd-service
+      # include_role: name=zl-devops
+      when: item.host == ansible_host
+      loop: "{{ services.list | list }}"
+
